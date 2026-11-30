@@ -1,9 +1,9 @@
-import { SESSIONS, type PlayerId } from '../data/fixture';
+import { RR_SESSIONS, type PlayerId } from '../data/fixture';
 import type { Derived, ResolvedMatch } from './tournament';
 
 /** Everyone starts the day here. */
 export const ELO_START = 1000;
-/** How far one match can move a rating. High, because there are only 11–15 matches each. */
+/** How far one match can move a rating. High, because there are only 11 matches each. */
 export const ELO_K = 80;
 const ELO_SCALE = 400;
 
@@ -81,10 +81,11 @@ function preview(m: ResolvedMatch, home: number, away: number): Omit<EloMatch, '
 }
 
 /**
- * Elo ratings from the day's results, taken in the order the rounds were
+ * Elo ratings from the round robin results, taken in the order the rounds were
  * played. Each match is scored on the share of points won rather than just
  * win/loss, so 7–0 moves ratings more than 9–7, and beating a strong player
- * is worth more than beating a weak one. Walkovers are ignored.
+ * is worth more than beating a weak one. Finals and walkovers are ignored so
+ * everyone is rated over the same 11-match draw.
  */
 export function computeElo(d: Derived, playerIds: PlayerId[]): EloTable {
   const rows: Record<PlayerId, EloRow> = Object.fromEntries(
@@ -95,7 +96,7 @@ export function computeElo(d: Derived, playerIds: PlayerId[]): EloTable {
   );
   const matches: EloMatch[] = [];
 
-  for (const s of SESSIONS) {
+  for (const s of RR_SESSIONS) {
     let any = false;
     for (const id of s.matchIds) {
       const m = d.matches[id];
@@ -128,7 +129,7 @@ export function computeElo(d: Derived, playerIds: PlayerId[]): EloTable {
   }
 
   const upcoming: EloMatch[] = [];
-  if (d.current) {
+  if (d.current && d.current.stage === 'rr') {
     for (const id of d.current.matchIds) {
       const m = d.matches[id];
       if (m.result || m.provisional || !m.homeId || !m.awayId || !rows[m.homeId] || !rows[m.awayId]) continue;
