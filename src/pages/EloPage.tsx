@@ -56,7 +56,7 @@ export function EloPage() {
       <div className="page-head">
         <h1>Elo ratings</h1>
         <span className="muted">
-          Form guide from today’s scores · {elo.matches.length} match{elo.matches.length === 1 ? '' : 'es'} counted
+          Round robin form guide · {elo.matches.length} match{elo.matches.length === 1 ? '' : 'es'} counted
         </span>
       </div>
 
@@ -103,7 +103,7 @@ export function EloPage() {
           Everyone starts on {ELO_START}. Before each match the two ratings give an expected score; afterwards both players
           move by how far the real score was from it, so a 7–0 counts for more than a 9–7 and an upset counts for more than a
           routine win. <strong>Pts v exp.</strong> is the points a player won above (+) or below (−) those expectations.
-          The dotted line on the trend is {ELO_START}. With only a dozen or so matches each, read it as today’s form, not a
+          The dotted line on the trend is {ELO_START}. With only 11 matches each, read it as today’s form, not a
           precise number.
         </p>
       </Card>
@@ -147,7 +147,7 @@ export function EloPage() {
 
       <p className="muted small">
         The maths: expected share of points = 1 / (1 + 10^((opponent − player) / 400)); rating change = {ELO_K} × (actual
-        share − expected share). Walkovers aren’t counted. This is for fun and has no effect on the ladder or seeding.
+        share − expected share). Finals and walkovers aren’t counted. This is for fun and has no effect on the ladder or seeding.
       </p>
     </div>
   );

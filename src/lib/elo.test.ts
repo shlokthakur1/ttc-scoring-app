@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { simulateSessions } from './demo';
 import { computeElo, ELO_K, ELO_START, expectedShare, predictedScore, winChance } from './elo';
 import { initialState, reducer } from './reducer';
+import { PUBLISHED } from './storage';
 import { derive } from './tournament';
 
 const T0 = new Date(2026, 10, 15, 13, 0).getTime();
@@ -59,16 +60,31 @@ describe('computeElo', () => {
     expect(computeElo(derive(s), ids).matches).toEqual([]);
   });
 
-  it('rates a full day: zero-sum, every match counted, history per round', () => {
-    const d = derive(simulateSessions(initialState(), 99, 42));
-    const t = computeElo(d, ids);
-    expect(t.matches).toHaveLength(74);
+  it('rates only the round robin: zero-sum, 66 matches counted, finals excluded', () => {
+    const afterRrState = simulateSessions(initialState(), 22, 42);
+    const fullDay = derive(simulateSessions(afterRrState, 99, 42));
+    const t = computeElo(fullDay, ids);
+    expect(t.rows).toEqual(computeElo(derive(afterRrState), ids).rows);
+    expect(t.matches).toHaveLength(66);
     expect(t.upcoming).toEqual([]);
+    expect(t.rows.every((r) => r.played === 11)).toBe(true);
     expect(t.rows.reduce((sum, r) => sum + r.rating, 0)).toBeCloseTo(ELO_START * 12);
     expect(t.rows.reduce((sum, r) => sum + r.pointsVsExpected, 0)).toBeCloseTo(0);
     expect(t.rows.map((r) => r.rating)).toEqual([...t.rows.map((r) => r.rating)].sort((a, b) => b - a));
-    for (const r of t.rows) expect(r.history).toHaveLength(1 + 27);
+    for (const r of t.rows) expect(r.history).toHaveLength(1 + 22);
     // The unbeaten round robin winner should come out on top.
-    expect(t.rows[0].id).toBe(d.rrStandings[0].id);
+    expect(t.rows[0].id).toBe(fullDay.rrStandings[0].id);
+  });
+
+  it('leaves the finals out of the published 2026 results', () => {
+    const t = computeElo(derive(PUBLISHED!), PUBLISHED!.players.map((p) => p.id));
+    expect(t.matches).toHaveLength(66);
+    expect(t.rows.slice(0, 5).map((r) => [r.id, Math.round(r.rating), r.played])).toEqual([
+      ['tmog', 1110, 11],
+      ['ass', 1093, 11],
+      ['ritz', 1054, 11],
+      ['shlok', 1046, 11],
+      ['garch', 1046, 11],
+    ]);
   });
 });
