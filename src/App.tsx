@@ -3,6 +3,7 @@ import { REHEARSAL } from './lib/storage';
 import { AdminPage } from './pages/AdminPage';
 import { AwardsPage } from './pages/AwardsPage';
 import { CourtsPage } from './pages/CourtsPage';
+import { DraftPage } from './pages/DraftPage';
 import { EloPage } from './pages/EloPage';
 import { FinalsPage } from './pages/FinalsPage';
 import { FixturesPage } from './pages/FixturesPage';
@@ -16,6 +17,7 @@ const PAGES = [
   { path: 'courts', label: 'Courts', component: CourtsPage },
   { path: 'ladder', label: 'Ladder', component: LadderPage },
   { path: 'elo', label: 'Elo', component: EloPage },
+  { path: 'draft', label: 'Draft', component: DraftPage },
   { path: 'fixtures', label: 'Fixtures', component: FixturesPage },
   { path: 'players', label: 'Players', component: PlayersPage },
   { path: 'finals', label: 'Finals', component: FinalsPage },
@@ -29,7 +31,8 @@ export function App() {
   const { d, saveFailed, published } = useStore();
 
   useEffect(() => {
-    document.title = `${REHEARSAL ? '[Rehearsal] ' : ''}${route === 'tv' ? 'TV · ' : ''}Tennis Tuesdays Cup 2026`;
+    const prefix = route === 'tv' ? 'TV · ' : route === 'draft' ? 'Doubles Draft · ' : '';
+    document.title = `${REHEARSAL ? '[Rehearsal] ' : ''}${prefix}Tennis Tuesdays Cup 2026`;
   }, [route]);
 
   if (route === 'tv') {
