@@ -2411,3 +2411,441 @@ select {
   background: var(--mint);
   color: var(--green);
 }
+
+/* ── Doubles draft ────────────────────────────────────────────────────── */
+
+.draft-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.draft-stage {
+  background: var(--cream);
+  border-radius: var(--radius);
+}
+
+.draft-stage:fullscreen {
+  padding: 2rem;
+  overflow: auto;
+}
+
+.draft-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.draft-main,
+.draft-side {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.draft-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--orange);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.draft-banner-done {
+  border-top-color: var(--green);
+  background: var(--mint-2);
+  border-color: var(--mint);
+}
+
+.draft-banner-main {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.draft-clock-headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: 0.15rem 0 0.35rem;
+}
+
+.draft-clock-name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 2.65rem;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--orange);
+  letter-spacing: 0.01em;
+}
+
+.draft-banner-done .draft-clock-name {
+  color: var(--green);
+}
+
+.draft-clock-sub {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.45rem;
+  text-transform: uppercase;
+  color: var(--green);
+  letter-spacing: 0.02em;
+}
+
+.draft-clock-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.draft-banner-side {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.draft-ondeck {
+  display: grid;
+  gap: 0.05rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--mint-2);
+  border: 1px solid var(--mint);
+  border-radius: 8px;
+}
+
+.draft-ondeck strong {
+  font-family: var(--display);
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  color: var(--green);
+  line-height: 1.1;
+}
+
+.draft-teams {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.draft-team {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--green);
+  border-radius: var(--radius);
+  padding: 0.85rem 0.95rem;
+  min-height: 142px;
+  animation: rise 0.18s ease-out;
+}
+
+.draft-team-auto {
+  border-top-color: var(--sage);
+  background: var(--mint-2);
+}
+
+.draft-team-open {
+  border-style: dashed;
+  border-top: 1.5px dashed var(--line-2);
+  background: transparent;
+  justify-content: space-between;
+  color: var(--muted);
+  animation: none;
+}
+
+.draft-team-active {
+  border-color: var(--orange);
+  border-top: 4px solid var(--orange);
+  background: rgba(246, 220, 200, 0.25);
+  color: var(--ink);
+}
+
+.draft-open-body {
+  display: grid;
+  gap: 0.15rem;
+  margin: auto 0;
+}
+
+.draft-open-picker {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  color: var(--orange-ink);
+  line-height: 1.05;
+}
+
+.draft-team-avg {
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.draft-team-avg strong {
+  font-family: var(--display);
+  font-size: 1.1rem;
+  color: var(--green);
+}
+
+.draft-pair-names {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.draft-member {
+  display: grid;
+  gap: 0.05rem;
+}
+
+.draft-member-name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.draft-amp {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--orange);
+  padding: 0 0.1rem;
+}
+
+.draft-team-foot {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.seg-sm button {
+  padding: 0.22rem 0.65rem;
+  font-size: 0.82rem;
+}
+
+.draft-pool {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.75rem;
+}
+
+.draft-candidate {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  text-align: left;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.75rem 0.85rem;
+  cursor: pointer;
+  transition:
+    border-color 0.14s ease,
+    background 0.14s ease,
+    transform 0.1s ease,
+    box-shadow 0.14s ease;
+}
+
+.draft-candidate:hover {
+  border-color: var(--orange);
+  background: #fffdf8;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.draft-candidate:active {
+  transform: translateY(0);
+}
+
+.draft-cand-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+.draft-cand-rank {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.draft-cand-elo {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--green);
+}
+
+.draft-cand-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.draft-cand-name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.55rem;
+  text-transform: uppercase;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.draft-cand-meta {
+  display: grid;
+  gap: 0.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.draft-cand-foot {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.draft-proj {
+  color: var(--muted);
+}
+
+.draft-proj strong {
+  color: var(--ink);
+}
+
+.draft-pick-cta {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--orange-ink);
+}
+
+.draft-candidate:hover .draft-pick-cta {
+  color: var(--orange);
+}
+
+.draft-order-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.draft-order-row {
+  display: grid;
+  grid-template-columns: 1.9rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.55rem;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.draft-order-row.is-clock {
+  background: var(--orange-soft);
+  border-color: var(--orange);
+}
+
+.draft-order-row.is-picked {
+  background: var(--mint-2);
+  border-color: var(--mint);
+}
+
+.draft-order-row.is-drafted {
+  opacity: 0.68;
+  background: transparent;
+}
+
+.draft-order-row.is-drafted .draft-slot-name {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.draft-slot-num {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--green);
+  text-align: center;
+}
+
+.draft-order-row.is-clock .draft-slot-num {
+  color: var(--orange-ink);
+}
+
+.draft-slot-body {
+  min-width: 0;
+}
+
+.draft-slot-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.draft-slot-name {
+  font-weight: 700;
+}
+
+.draft-slot-note {
+  line-height: 1.25;
+}
+
+@media (max-width: 1150px) {
+  .draft-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .draft-teams {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .draft-teams {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .draft-clock-name {
+    font-size: 2.1rem;
+  }
+}

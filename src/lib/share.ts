@@ -1,4 +1,5 @@
 import { MATCHES, SESSION_BY_KEY, TOURNAMENT, type PlayerId, type Session } from '../data/fixture';
+import type { DraftBoard } from './draft';
 import type { StandingRow } from './standings';
 import type { Derived } from './tournament';
 import type { TournamentState } from './types';
@@ -15,6 +16,28 @@ export function ladderText(rows: StandingRow[], name: Name, heading: string, cut
     const tag = r.status === 'clinched' ? ' ✅' : '';
     lines.push(`${r.rank}${r.tiedWith.length ? '=' : '.'} ${name(r.id)}  ${r.won}–${r.lost}  (${signed(r.diff)})${tag}`);
   });
+  return lines.join('\n');
+}
+
+/** Plain-text doubles draft summary for pasting into the group chat. */
+export function draftText(board: DraftBoard, name: Name): string {
+  const lines = [`🎾 ${TOURNAMENT.name} · Doubles Draft`, ''];
+  if (!board.pairs.length) {
+    lines.push(
+      board.onTheClock
+        ? `Pick #1 on the clock: ${name(board.onTheClock.id)} (${Math.round(board.onTheClock.rating)} Elo)`
+        : 'No picks made yet.',
+    );
+    return lines.join('\n');
+  }
+  for (const p of board.pairs) {
+    lines.push(
+      `Team ${p.team}: ${name(p.picker.id)} & ${name(p.partner.id)} (avg ${Math.round(p.averageElo)} Elo)`,
+    );
+  }
+  if (board.onTheClock) {
+    lines.push('', `On the clock (Pick #${board.pairs.length + 1}): ${name(board.onTheClock.id)}`);
+  }
   return lines.join('\n');
 }
 
